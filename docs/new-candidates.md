@@ -1,0 +1,5 @@
+# New candidate screen
+
+The most interesting additions are not automatically the strongest ingredients. Black tea is a useful comparator because it shares the *Camellia sinensis* species with green/white tea but has a different oxidation profile. Yerba mate has stronger recent controlled cardiometabolic evidence than most herbal candidates, but it is caffeinated and should be treated as a distinct stimulant tea. Ginger is highly accessible and has several human powder trials, yet the conversion from powder dose to hot-water extract is unmeasured. Tulsi is promising but currently low-confidence because its small human study used capsules and no intervention control.
+
+For the next lab/recipe matrix, prioritize green/white/black tea, hibiscus, lemon balm, ginger, and yerba mate. Keep jiaogulan, olive leaf, moringa, tulsi, and goji in the discovery arm until cup-level chemistry and tolerability are measured. Include caffeine and preparation temperature as explicit covariates rather than treating all “tea” as equivalent.
