@@ -34,9 +34,15 @@ def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7, min_ingredie
     rewards coverage/diversity/accessibility and penalizes uncertainty, caffeine,
     iron-interaction risk, and safety flags.
     """
+    if not priors:
+        raise ValueError("at least one prior is required")
+    if draws <= 0 or min_ingredients < 1 or min_groups < 1:
+        raise ValueError("draws, min_ingredients, and min_groups must be positive")
+    eligible = [p for p in priors if p.safety_penalty < 0.5]
+    if len(eligible) < min_ingredients or len({p.diversity_group for p in eligible}) < min_groups:
+        raise ValueError("constraints cannot be satisfied by eligible priors")
     rng = random.Random(seed)
     results = []
-    eligible = [p for p in priors if p.safety_penalty < 0.5]
     for _ in range(draws):
         chosen = rng.sample(eligible, rng.randint(min_ingredients, min(3, len(eligible))))
         if len({p.diversity_group for p in chosen}) < min_groups:
@@ -66,6 +72,8 @@ def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7, min_ingredie
 
 def write_results(results: list[dict], path: str | Path, limit: int = 25) -> None:
     rows = results[:limit]
+    if not rows:
+        raise ValueError("cannot write an empty simulation result")
     with Path(path).open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()

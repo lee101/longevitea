@@ -1,3 +1,5 @@
+import pytest
+
 from longevitea.simulate import load_priors, simulate
 
 
@@ -20,3 +22,9 @@ def test_diversity_constrained_run_has_unique_multicomponent_blends():
     assert all(row["ingredients"] >= 2 for row in rows)
     assert all(row["groups"] >= 2 for row in rows)
     assert len({row["blend"] for row in rows}) == len(rows)
+
+
+def test_impossible_constraints_fail_loudly():
+    priors = load_priors("data/simulation_priors.csv")
+    with pytest.raises(ValueError):
+        simulate(priors, min_ingredients=99)
