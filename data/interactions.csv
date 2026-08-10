@@ -1,0 +1,4 @@
+interaction_id,entity_a,entity_b,interaction_type,evidence_level,direction,mechanism_or_question,confidence,source_ids
+tea_catechins_iron,tea_catechins,nonheme_iron,absorption,moderate,decrease,"Polyphenol binding may reduce non-heme iron absorption; quantify by meal timing and dose",medium,interaction_review
+tea_caffeine_medications,caffeine,medications,pharmacokinetic,variable,unknown,"Medication-specific CYP/clearance review required",low,interaction_review
+ginkgo_bleeding,ginkgo_leaf_constituents,anticoagulants,clinical_safety,moderate,increase_risk,"Do not infer safety from leaf chemistry alone",medium,ginkgo_safety_review

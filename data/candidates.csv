@@ -1,0 +1,6 @@
+candidate_id,common_name,scientific_name,plant_part,food_or_tea_context,accessibility,preparation_status,safety_status,notes,source_ids
+camellia_sinensis,Green tea,Camellia sinensis,leaf,food/tea,high,well_studied,screen_required,"Catechins, caffeine, L-theanine; chemistry varies by cultivar and processing",fdc_api;pubchem;chen1998
+mentha_spicata,Spearmint,Mentha spicata,leaf,food/tea,high,under_study,screen_required,"Volatile oils and polyphenols; quantify culinary infusion rather than essential oil",fdc_api;pubchem
+urtica_dioica,Nettle,Urtica dioica,leaf,food/herbal tea,medium,under_study,screen_required,"Leaf preparation and mineral profile need contamination and dose controls",fdc_api;pubchem
+rosmarinus_officinalis,Rosemary,Salvia rosmarinus,leaf,food/herbal tea,high,under_study,screen_required,"Rosmarinic acid and diterpenes; infusion differs from extract",fdc_api;pubchem
+ginkgo_biloba,Ginkgo,Ginkgo biloba,leaf,herbal tea,medium,insufficient,do_not_prioritize,"Ginkgolides, bilobalide and ginkgolic acids require dedicated safety review; not a starter blend ingredient",pubchem;ginkgo_safety_review

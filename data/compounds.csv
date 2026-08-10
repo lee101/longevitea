@@ -1,0 +1,6 @@
+compound_id,name,canonical_smiles,compound_class,source_plant,candidate_role,hot_water_stability,status,source_ids
+epigallocatechin_gallate,Epigallocatechin gallate,,flavan-3-ol,camellia_sinensis,polyphenol,condition_dependent,needs_quantitative_protocol,pubchem;chen1998
+caffeine,Caffeine,,methylxanthine,camellia_sinensis,alkaloid,likely_extractable,needs_measurement,pubchem
+theanine,L-Theanine,,amino_acid,camellia_sinensis,amino_acid,needs_measurement,needs_measurement,pubchem
+rosmarinic_acid,Rosmarinic acid,,phenolic_ester,rosmarinus_officinalis,polyphenol,condition_dependent,needs_quantitative_protocol,pubchem
+ginkgolic_acids,Ginkgolic acids,,alkylphenols,ginkgo_biloba,safety_flag,unknown,do_not_prioritize,pubchem;ginkgo_safety_review
