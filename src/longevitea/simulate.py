@@ -36,6 +36,7 @@ def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7, min_ingredie
     eligible = [p for p in priors if p.safety_penalty < 0.5]
     for _ in range(draws):
         chosen = rng.sample(eligible, rng.randint(min_ingredients, min(3, len(eligible))))
+        chosen.sort(key=lambda p: p.candidate_id)
         weights = [rng.uniform(0.2, 1.0) for _ in chosen]
         total = sum(weights)
         weights = [w / total for w in weights]
