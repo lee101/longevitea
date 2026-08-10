@@ -17,6 +17,7 @@ This project is a research and decision-support dataset—not medical advice, a 
 - `src/longevitea/` — validation and scoring utilities.
 - `docs/` — protocol, schema, and research notes.
 - `blog/` — long-form write-up drafts and chart specifications.
+- `data/sources.csv` — literature and database provenance for starter claims.
 - `notebooks/` — exploratory analysis; generated outputs stay out of source data.
 
 ## Reproducibility
@@ -34,6 +35,7 @@ python -m longevitea.validate data/candidates.csv
 - USDA FoodData Central API Guide: https://fdc.nal.usda.gov/api-guide/
 - PubChem PUG REST: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
 - Chen et al., *Stability of Green Tea Catechins*, J. Agric. Food Chem. (1998): https://pubs.acs.org/doi/abs/10.1021/jf9706080
+- See `docs/literature-review.md` for the expanded first-pass review.
 
 ## License
 

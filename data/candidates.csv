@@ -3,4 +3,5 @@ camellia_sinensis,Green tea,Camellia sinensis,leaf,food/tea,high,well_studied,sc
 mentha_spicata,Spearmint,Mentha spicata,leaf,food/tea,high,under_study,screen_required,"Volatile oils and polyphenols; quantify culinary infusion rather than essential oil",fdc_api;pubchem
 urtica_dioica,Nettle,Urtica dioica,leaf,food/herbal tea,medium,under_study,screen_required,"Leaf preparation and mineral profile need contamination and dose controls",fdc_api;pubchem
 rosmarinus_officinalis,Rosemary,Salvia rosmarinus,leaf,food/herbal tea,high,under_study,screen_required,"Rosmarinic acid and diterpenes; infusion differs from extract",fdc_api;pubchem
+melissa_officinalis,Lemon balm,Melissa officinalis,leaf,food/herbal tea,high,measured_infusion,screen_required,"Hot infusion work reports rosmarinic acid and phenolic differences by harvest stage and brewing condition",fdc_api;pubchem;pmid36971946
 ginkgo_biloba,Ginkgo,Ginkgo biloba,leaf,herbal tea,medium,insufficient,do_not_prioritize,"Ginkgolides, bilobalide and ginkgolic acids require dedicated safety review; not a starter blend ingredient",pubchem;ginkgo_safety_review
