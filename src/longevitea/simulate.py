@@ -24,7 +24,7 @@ def load_priors(path: str | Path) -> list[Prior]:
         return [Prior(**{k: (v if k == "candidate_id" else float(v)) for k, v in row.items()}) for row in csv.DictReader(f)]
 
 
-def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7) -> list[dict[str, float | str]]:
+def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7, min_ingredients: int = 1) -> list[dict[str, float | str]]:
     """Sample 1–3 ingredient blends and rank a conservative research objective.
 
     Priors are placeholders until infusion measurements replace them. The score
@@ -35,7 +35,7 @@ def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7) -> list[dict
     results = []
     eligible = [p for p in priors if p.safety_penalty < 0.5]
     for _ in range(draws):
-        chosen = rng.sample(eligible, rng.randint(1, min(3, len(eligible))))
+        chosen = rng.sample(eligible, rng.randint(min_ingredients, min(3, len(eligible))))
         weights = [rng.uniform(0.2, 1.0) for _ in chosen]
         total = sum(weights)
         weights = [w / total for w in weights]
@@ -49,8 +49,12 @@ def simulate(priors: list[Prior], draws: int = 2000, seed: int = 7) -> list[dict
         results.append({"blend": "+".join(p.candidate_id for p in chosen), "ingredients": len(chosen),
                        "score": round(score, 5), "coverage": round(coverage, 5),
                        "uncertainty": round(avg("uncertainty"), 5), "caffeine_mg_per_g": round(avg("caffeine_mg_per_g"), 3)})
-    results.sort(key=lambda x: float(x["score"]), reverse=True)
-    return results
+    # Sampling can generate the same blend repeatedly; keep the best draw for
+    # each composition so the exported ranking is a composition ranking.
+    unique = {}
+    for row in results:
+        unique[row["blend"]] = max(unique.get(row["blend"], row), row, key=lambda x: float(x["score"]))
+    return sorted(unique.values(), key=lambda x: float(x["score"]), reverse=True)
 
 
 def write_results(results: list[dict], path: str | Path, limit: int = 25) -> None:
@@ -63,7 +67,14 @@ def write_results(results: list[dict], path: str | Path, limit: int = 25) -> Non
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
-    ranked = simulate(load_priors(root / "data/simulation_priors.csv"))
+    priors = load_priors(root / "data/simulation_priors.csv")
+    ranked = simulate(priors)
     write_results(ranked, root / "data/processed/simulation_ranked.csv")
-    for row in ranked[:10]:
+    diverse = simulate(priors, min_ingredients=2)
+    write_results(diverse, root / "data/processed/simulation_diverse_ranked.csv")
+    print("baseline ranking")
+    for row in ranked[:5]:
+        print(row["blend"], row["score"])
+    print("diversity-constrained ranking")
+    for row in diverse[:10]:
         print(row["blend"], row["score"])

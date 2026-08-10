@@ -12,3 +12,10 @@ def test_simulation_is_reproducible_and_excludes_ginkgo():
 def test_scores_are_ranked():
     rows = simulate(load_priors("data/simulation_priors.csv"), draws=100, seed=3)
     assert rows[0]["score"] >= rows[-1]["score"]
+
+
+def test_diversity_constrained_run_has_unique_multicomponent_blends():
+    rows = simulate(load_priors("data/simulation_priors.csv"), draws=200, seed=4, min_ingredients=2)
+    assert rows
+    assert all(row["ingredients"] >= 2 for row in rows)
+    assert len({row["blend"] for row in rows}) == len(rows)
