@@ -18,6 +18,7 @@ This project is a research and decision-support dataset—not medical advice, a 
 - `docs/` — protocol, schema, and research notes.
 - `blog/` — long-form write-up drafts and chart specifications.
 - `data/sources.csv` — literature and database provenance for starter claims.
+- `data/simulation_priors.csv` — provisional, clearly marked priors for blend simulations.
 - `notebooks/` — exploratory analysis; generated outputs stay out of source data.
 
 ## Reproducibility
@@ -36,6 +37,7 @@ python -m longevitea.validate data/candidates.csv
 - PubChem PUG REST: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
 - Chen et al., *Stability of Green Tea Catechins*, J. Agric. Food Chem. (1998): https://pubs.acs.org/doi/abs/10.1021/jf9706080
 - See `docs/literature-review.md` for the expanded first-pass review.
+- Run `PYTHONPATH=src python -m longevitea.simulate` to generate ranked candidate blends in `data/processed/simulation_ranked.csv`.
 
 ## License
 

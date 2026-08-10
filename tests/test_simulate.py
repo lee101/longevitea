@@ -1,0 +1,14 @@
+from longevitea.simulate import load_priors, simulate
+
+
+def test_simulation_is_reproducible_and_excludes_ginkgo():
+    priors = load_priors("data/simulation_priors.csv")
+    first = simulate(priors, draws=50, seed=11)
+    second = simulate(priors, draws=50, seed=11)
+    assert first == second
+    assert all("ginkgo_biloba" not in row["blend"] for row in first)
+
+
+def test_scores_are_ranked():
+    rows = simulate(load_priors("data/simulation_priors.csv"), draws=100, seed=3)
+    assert rows[0]["score"] >= rows[-1]["score"]
