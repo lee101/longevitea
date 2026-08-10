@@ -15,7 +15,8 @@ def test_scores_are_ranked():
 
 
 def test_diversity_constrained_run_has_unique_multicomponent_blends():
-    rows = simulate(load_priors("data/simulation_priors.csv"), draws=200, seed=4, min_ingredients=2)
+    rows = simulate(load_priors("data/simulation_priors.csv"), draws=200, seed=4, min_ingredients=2, min_groups=2)
     assert rows
     assert all(row["ingredients"] >= 2 for row in rows)
+    assert all(row["groups"] >= 2 for row in rows)
     assert len({row["blend"] for row in rows}) == len(rows)
