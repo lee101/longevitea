@@ -16,6 +16,7 @@ This project is a research and decision-support dataset—not medical advice, a 
 - `data/` — versioned CSV/JSONL data with provenance and uncertainty fields.
 - `src/longevitea/` — validation and scoring utilities.
 - `docs/` — protocol, schema, and research notes.
+- `docs/pipeline.md` — end-to-end research, lab, modeling, and publication pipeline.
 - `blog/` — long-form write-up drafts and chart specifications.
 - `data/sources.csv` — literature and database provenance for starter claims.
 - `data/simulation_priors.csv` — provisional, clearly marked priors for blend simulations.
