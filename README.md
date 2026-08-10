@@ -19,6 +19,7 @@ This project is a research and decision-support dataset—not medical advice, a 
 - `blog/` — long-form write-up drafts and chart specifications.
 - `data/sources.csv` — literature and database provenance for starter claims.
 - `data/simulation_priors.csv` — provisional, clearly marked priors for blend simulations.
+- `data/preparation_temperatures.csv` — candidate-specific temperature/time starting ranges.
 - `notebooks/` — exploratory analysis; generated outputs stay out of source data.
 
 ## Reproducibility

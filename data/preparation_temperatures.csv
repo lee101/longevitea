@@ -1,0 +1,12 @@
+candidate_id,evidence_temperature_c,starting_range_c,starting_time_min,method,temperature_signal,confidence,source_ids,notes
+camellia_sinensis,75|85|95,75-85,3,infusion,"85 C/3 min maximized EGCG in one study; 95 C changes profile over time",moderate,pmid26396411;pmid31060206,"Run 75, 85, 95 C at 3, 5, 10 min"
+camellia_sinensis_white,100,85-100,3-7,infusion,"100 C increased measured taste compounds; 3 min scored best sensory, 7 min maximized many compounds",moderate,pmid27786360,"Do not assume lower temperature is always more protective"
+camellia_sinensis_black,not_standardized,85-100,3-5,infusion,"Needs direct theaflavin/thearubigin extraction comparison",low,pmid29460812,"Measure caffeine and oxidation products"
+hibiscus_sabdariffa,90,85-95,5-16,infusion,"90 C/16 min matched anthocyanins from 25 C/240 min; hot water extracted more total phenolics",moderate,pmid21535810,"Use acidity and anthocyanin stability as co-variables"
+melissa_officinalis,100,90-100,5,infusion,"100 C/5 min produced higher phenolics, flavonoids, rosmarinic acid than 22 C/2 h in adult tea",moderate,pmid36971946,"Harvest stage materially changes results"
+ilex_paraguariensis,70|100,70-85,10,infusion,"70 C gave higher total polyphenols/antioxidant activity; 100 C gave higher tannins/carotenoids in one study",moderate,pmid38893465;pmid38726376,"Compare single vs repeated brewing"
+zingiber_officinale,not_standardized,80-100,5-15,decoction_or_infusion,"Higher moist heat promotes gingerol-to-shogaol conversion; study used harsher conditions than a cup",low,pmid30263794,"Measure fresh vs dried rhizome and do not extrapolate 120 C data directly"
+olea_europaea,not_standardized,90-100,10-15,light_decoction,"Cup-level extraction data insufficient",low,needs_measurement,"Test infusion and brief simmer"
+gynostemma_pentaphyllum,not_standardized,80-95,5-10,infusion,"Cup-level extraction data insufficient",low,needs_measurement,"Quantify gypenosides"
+moringa_oleifera,not_standardized,80-95,5-10,infusion,"Cup-level extraction data insufficient",low,needs_measurement,"Measure minerals and microbial/contaminant controls"
+lycium_barbarum,not_standardized,80-95,10,infusion_plus_eating, "Whole-fruit evidence does not establish infusion extraction",low,needs_measurement,"Record whether rehydrated fruit is eaten"
